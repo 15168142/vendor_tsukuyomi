@@ -21,8 +21,9 @@ STARLIGHT_TARGET_PACKAGE := $(PRODUCT_OUT)/Starlight-$(STARLIGHT_VERSION).zip
 MD5 := prebuilts/build-tools/path/$(HOST_PREBUILT_TAG)/md5sum
 
 $(STARLIGHT_TARGET_PACKAGE): $(INTERNAL_OTA_PACKAGE_TARGET)
-	$(hide) ln -f $(INTERNAL_OTA_PACKAGE_TARGET) $(STARLIGHT_TARGET_PACKAGE)
+	$(hide) mv -f $(INTERNAL_OTA_PACKAGE_TARGET) $(STARLIGHT_TARGET_PACKAGE)
 	$(hide) $(MD5) $(STARLIGHT_TARGET_PACKAGE) | sed "s|$(PRODUCT_OUT)/||" > $(STARLIGHT_TARGET_PACKAGE).md5sum
+	$(hide) rm -rf $(call intermediates-dir-for,PACKAGING,target_files)
 	@echo "Package: $(STARLIGHT_TARGET_PACKAGE)" >&2
 	@echo "MD5: $$(cut -d ' ' -f1 $(STARLIGHT_TARGET_PACKAGE).md5sum)" >&2
 
