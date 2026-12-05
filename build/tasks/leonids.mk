@@ -14,16 +14,17 @@
 # limitations under the License.
 
 # -----------------------------------------------------------------
-# PixelOS OTA update package
+# Starlight OTA update package
 
-CUSTOM_TARGET_PACKAGE := $(PRODUCT_OUT)/PixelOS_$(CUSTOM_VERSION).zip
+STARLIGHT_TARGET_PACKAGE := $(PRODUCT_OUT)/Starlight-$(STARLIGHT_VERSION).zip
 
 MD5 := prebuilts/build-tools/path/$(HOST_PREBUILT_TAG)/md5sum
 
-$(CUSTOM_TARGET_PACKAGE): $(INTERNAL_OTA_PACKAGE_TARGET)
-	$(hide) ln -f $(INTERNAL_OTA_PACKAGE_TARGET) $(CUSTOM_TARGET_PACKAGE)
-	$(hide) $(MD5) $(CUSTOM_TARGET_PACKAGE) | sed "s|$(PRODUCT_OUT)/||" > $(CUSTOM_TARGET_PACKAGE).md5sum
-	@echo "Package Complete: $(CUSTOM_TARGET_PACKAGE)" >&2
+$(STARLIGHT_TARGET_PACKAGE): $(INTERNAL_OTA_PACKAGE_TARGET)
+	$(hide) ln -f $(INTERNAL_OTA_PACKAGE_TARGET) $(STARLIGHT_TARGET_PACKAGE)
+	$(hide) $(MD5) $(STARLIGHT_TARGET_PACKAGE) | sed "s|$(PRODUCT_OUT)/||" > $(STARLIGHT_TARGET_PACKAGE).md5sum
+	@echo "Package: $(STARLIGHT_TARGET_PACKAGE)" >&2
+	@echo "MD5: $$(cut -d ' ' -f1 $(STARLIGHT_TARGET_PACKAGE).md5sum)" >&2
 
-.PHONY: pixelos
-pixelos: $(CUSTOM_TARGET_PACKAGE) $(DEFAULT_GOAL)
+.PHONY: leonids
+leonids: $(STARLIGHT_TARGET_PACKAGE) $(DEFAULT_GOAL)
