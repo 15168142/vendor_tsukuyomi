@@ -1,4 +1,4 @@
-# Common PixelOS stuff.
+# Common Starlight stuff.
 
 # Bootanimation
 ifeq ($(strip $(TARGET_SCREEN_WIDTH)),)
@@ -15,7 +15,7 @@ TARGET_CALL_RECORDING_SUPPORTED ?= true
 
 ifneq ($(TARGET_CALL_RECORDING_SUPPORTED),false)
 PRODUCT_COPY_FILES += \
-    vendor/custom/config/permissions/com.google.android.apps.dialer.call_recording_audio.features.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/com.google.android.apps.dialer.call_recording_audio.features.xml
+    vendor/starlight/config/permissions/com.google.android.apps.dialer.call_recording_audio.features.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/com.google.android.apps.dialer.call_recording_audio.features.xml
 endif
 
 # Charger
@@ -45,7 +45,7 @@ endif
 endif
 
 # GMS
-include vendor/custom/config/pixel.mk
+include vendor/starlight/config/pixel.mk
 
 # EPPE
 ifneq ($(TARGET_DISABLE_EPPE),true)
@@ -55,19 +55,19 @@ endif
 
 # Lineage-specific file
 PRODUCT_COPY_FILES += \
-    vendor/custom/config/permissions/privapp-permissions-lineagehw.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-lineagehw.xml
+    vendor/starlight/config/permissions/privapp-permissions-lineagehw.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-lineagehw.xml
 
 # Google Photos Pixel Exclusive XML
 PRODUCT_COPY_FILES += \
-    vendor/custom/prebuilt/common/etc/sysconfig/pixel_2016_exclusive.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/pixel_2016_exclusive.xml
+    vendor/starlight/prebuilt/common/etc/sysconfig/pixel_2016_exclusive.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/pixel_2016_exclusive.xml
 
 # Overlay
 PRODUCT_PACKAGE_OVERLAYS += \
-    vendor/custom/overlay/common
+    vendor/starlight/overlay/common
 
 ifeq ($(TARGET_IS_TABLET),true)
 PRODUCT_PACKAGE_OVERLAYS += \
-    vendor/custom/overlay/tablet
+    vendor/starlight/overlay/tablet
 endif
 
 PRODUCT_PACKAGES += \
@@ -86,10 +86,10 @@ PRODUCT_PACKAGES += \
     TouchGestures
 
 # Updater
-include vendor/custom/config/ota.mk
+include vendor/starlight/config/ota.mk
 
 # Version
-include vendor/custom/config/version.mk
+include vendor/starlight/config/version.mk
 
 SOONG_CONFIG_NAMESPACES += lineageGlobalVars
 SOONG_CONFIG_lineageGlobalVars += \

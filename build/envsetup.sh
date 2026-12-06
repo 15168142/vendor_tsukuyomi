@@ -47,7 +47,7 @@ function breakfast()
             # A buildtype was specified, assume a full device name
             lunch $target
         else
-            # This is probably just the PixelOS model name
+            # This is probably just the Starlight model name
             if [ -z "$variant" ]; then
                 variant="userdebug"
             fi
@@ -896,7 +896,7 @@ alias cmkap='dopush cmka'
 
 function repopick() {
     T=$(gettop)
-    $T/vendor/custom/build/tools/repopick.py $@
+    $T/vendor/starlight/build/tools/repopick.py $@
 }
 
 function sort-blobs-list() {
